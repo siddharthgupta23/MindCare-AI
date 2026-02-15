@@ -1,0 +1,162 @@
+@import 'variables.scss';
+
+// Global Styles
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    color: white;
+    min-height: screen;
+    overflow-x: hidden;
+    font-family: $font-inter;
+    background: $bg-gradient;
+    background-size: 400% 400%;
+    // Animation removed as requested
+}
+
+// Layout Utilities (Replacements for basic Tailwind classes)
+.container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+    max-width: 1280px;
+}
+
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+}
+
+.gap-6 {
+    gap: 1.5rem;
+}
+
+.gap-8 {
+    gap: 2rem;
+}
+
+.mb-8 {
+    margin-bottom: 2rem;
+}
+
+.mb-12 {
+    margin-bottom: 3rem;
+}
+
+.p-8 {
+    padding: 2rem;
+}
+
+// Component Styles
+.glass-card {
+    position: relative;
+    overflow: hidden;
+    background: $white-05;
+    backdrop-filter: blur(20px);
+    border: 1px solid $white-10;
+    border-radius: $radius-xl;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37),
+        inset 0 1px 0 0 $white-10;
+    // Transition removed
+}
+
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: $radius-lg;
+    border: none;
+    color: white;
+    cursor: pointer;
+    background: $primary-gradient;
+    background-size: 200% 200%;
+    box-shadow: 0 4px 15px 0 rgba(139, 92, 246, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    // Animations and transitions removed
+}
+
+.btn-secondary {
+    position: relative;
+    overflow: hidden;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: $radius-md;
+    background: $white-05;
+    backdrop-filter: blur(10px);
+    border: 2px solid $white-10;
+    color: white;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    // Animations and transitions removed
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f0abfc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    // Animation removed
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f0abfc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.input-field {
+    width: 100%;
+    border-radius: $radius-md;
+    padding: 1rem;
+    color: white;
+    background: $white-05;
+    backdrop-filter: blur(10px);
+    border: 2px solid $white-10;
+    // Transition removed
+
+    &::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: rgba(139, 92, 246, 0.5);
+        background: rgba(255, 255, 255, 0.08);
+    }
+}

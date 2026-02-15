@@ -1,0 +1,21 @@
+// Variables and Design Tokens
+$primary-gradient: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 50%, #d946ef 100%);
+$accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+$bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 25%, #312e81 50%, #1e1b4b 75%, #0f172a 100%);
+
+$primary-color: #8b5cf6;
+$accent-color: #d946ef;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$danger-color: #ef4444;
+
+$white-60: rgba(255, 255, 255, 0.6);
+$white-10: rgba(255, 255, 255, 0.1);
+$white-05: rgba(255, 255, 255, 0.05);
+
+$radius-xl: 1.5rem; // 24px
+$radius-lg: 1rem; // 16px
+$radius-md: 0.75rem; // 12px
+
+$font-inter: 'Inter', sans-serif;
+$font-poppins: 'Poppins', sans-serif;

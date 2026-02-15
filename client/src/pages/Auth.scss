@@ -1,0 +1,207 @@
+@import '../styles/variables.scss';
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+
+    .auth-bg-orb {
+        position: absolute;
+        width: 24rem;
+        height: 24rem;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.2;
+        pointer-events: none;
+
+        &-1 {
+            top: 20%;
+            left: 10%;
+            background: $primary-color;
+        }
+
+        &-2 {
+            bottom: 20%;
+            right: 10%;
+            background: $accent-color;
+        }
+    }
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 28rem;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 768px) {
+        padding: 3rem;
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 2rem;
+
+        .auth-logo-wrapper {
+            display: inline-block;
+            background: $primary-gradient;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+
+            svg {
+                width: 3rem;
+                height: 3rem;
+                color: white;
+            }
+        }
+
+        .auth-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+    }
+}
+
+.error-alert {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #fca5a5;
+
+    svg {
+        flex-shrink: 0;
+    }
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    .form-group {
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .input-wrapper {
+            position: relative;
+
+            .input-icon {
+                position: absolute;
+                left: 1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 1.25rem;
+                height: 1.25rem;
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+            input {
+                padding-left: 3rem;
+            }
+        }
+    }
+
+    .row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .auth-submit-btn {
+        margin-top: 0.5rem;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.password-strength {
+    margin-top: 0.5rem;
+
+    .strength-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        margin-bottom: 0.25rem;
+
+        .strength-label {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .strength-value {
+            font-weight: 500;
+
+            &.weak {
+                color: #fca5a5;
+            }
+
+            &.medium {
+                color: #fcd34d;
+            }
+
+            &.strong {
+                color: #86efac;
+            }
+        }
+    }
+
+    .strength-bar-bg {
+        height: 0.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 9999px;
+        overflow: hidden;
+
+        .strength-bar-fill {
+            height: 100%;
+            // Transition removed
+
+            &.bg-red-500 {
+                background-color: #ef4444;
+            }
+
+            &.bg-yellow-500 {
+                background-color: #eab308;
+            }
+
+            &.bg-green-500 {
+                background-color: #22c55e;
+            }
+        }
+    }
+}
+
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+
+    .auth-link {
+        color: #93c5fd;
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover {
+            color: #bfdbfe;
+        }
+    }
+}

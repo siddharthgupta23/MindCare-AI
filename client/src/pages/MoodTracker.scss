@@ -1,0 +1,307 @@
+@import '../styles/variables.scss';
+
+.mood-tracker-container {
+    padding: 6rem 1.5rem 3rem;
+    position: relative;
+    min-height: 100vh;
+
+    .mood-bg-orb {
+        position: absolute;
+        width: 32rem;
+        height: 32rem;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.15;
+        pointer-events: none;
+
+        &-1 {
+            top: 10%;
+            left: 5%;
+            background: $primary-color;
+        }
+
+        &-2 {
+            bottom: 10%;
+            right: 5%;
+            background: $accent-color;
+        }
+    }
+}
+
+.mood-quote-wrapper {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    .quote-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 2rem;
+
+        .quote-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #fcd34d;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+        }
+    }
+}
+
+.mood-tracker-card {
+    padding: 2rem;
+    max-width: 64rem;
+    margin: 0 auto;
+
+    @media (min-width: 768px) {
+        padding: 3rem;
+    }
+
+    .tracker-title {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+}
+
+.mood-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .mood-btn {
+        padding: 1.5rem;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+
+        .mood-icon-circle {
+            width: 5rem;
+            height: 5rem;
+            border-radius: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+            &.Happy {
+                background: linear-gradient(to bottom right, #4ade80, #10b981);
+            }
+
+            &.Calm {
+                background: linear-gradient(to bottom right, #60a5fa, #06b6d4);
+            }
+
+            &.Neutral {
+                background: linear-gradient(to bottom right, #facc15, #f97316);
+            }
+
+            &.Stressed {
+                background: linear-gradient(to bottom right, #fb923c, #ef4444);
+            }
+
+            &.Anxious {
+                background: linear-gradient(to bottom right, #f87171, #db2777);
+            }
+        }
+
+        .mood-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .mood-emoji {
+            font-size: 1.875rem;
+        }
+
+        &.selected {
+            border: 2px solid rgba(139, 92, 246, 0.8);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+    }
+}
+
+.intensity-selector {
+    margin-bottom: 2rem;
+
+    .intensity-label {
+        display: block;
+        font-size: 1.125rem;
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+    }
+
+    .intensity-slider {
+        width: 100%;
+        height: 0.75rem;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 9999px;
+        appearance: none;
+        cursor: pointer;
+
+        &::-webkit-slider-thumb {
+            appearance: none;
+            width: 1.5rem;
+            height: 1.5rem;
+            background: white;
+            border-radius: 50%;
+            border: 2px solid $primary-color;
+        }
+    }
+
+    .intensity-hints {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 0.5rem;
+    }
+}
+
+.trigger-section {
+    margin-bottom: 2rem;
+
+    .trigger-label {
+        display: block;
+        font-size: 1.125rem;
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+    }
+
+    .trigger-input-group {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .trigger-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        .trigger-tag {
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            .remove-btn {
+                background: transparent;
+                border: none;
+                color: rgba(255, 255, 255, 0.6);
+                cursor: pointer;
+
+                &:hover {
+                    color: white;
+                }
+            }
+        }
+    }
+}
+
+.note-section {
+    margin-bottom: 2rem;
+
+    .note-label {
+        display: block;
+        font-size: 1.125rem;
+        font-weight: 500;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .note-textarea {
+        resize: none;
+    }
+}
+
+.save-mood-btn {
+    width: 100%;
+    font-size: 1.125rem;
+}
+
+.success-msg {
+    margin-top: 1.5rem;
+    text-align: center;
+
+    .msg-box {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border: 2px solid rgba(74, 222, 128, 0.5);
+
+        p {
+            color: #86efac;
+            font-weight: 500;
+        }
+    }
+}
+
+.ai-suggestion-card {
+    margin-top: 2rem;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 8rem;
+        height: 8rem;
+        background: rgba(168, 85, 247, 0.2);
+        border-radius: 50%;
+        filter: blur(40px);
+    }
+
+    .suggestion-header {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .suggestion-text {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .helpline-alert {
+        padding: 1.5rem;
+        border: 2px solid rgba(239, 68, 68, 0.3);
+        background: rgba(239, 68, 68, 0.1);
+        border-radius: 0.75rem;
+
+        p {
+            color: #fca5a5;
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        strong {
+            color: #fecaca;
+        }
+    }
+}
